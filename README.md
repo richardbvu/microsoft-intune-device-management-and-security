@@ -59,4 +59,4 @@ Recommended files and folders to review first:
 - [02-Troubleshooting-Evidence](./02-Troubleshooting-Evidence/) - raw troubleshooting screenshots, observations, and break/fix evidence  
 - [03-Runbook](./03-Runbook/) - reusable troubleshooting procedures  
 - [04-Ticket-Pack](./04-Ticket-Pack/) - polished support-style ticket write-ups  
-- [05-Resume-and-Interview](./06-Resume-and-Interview/) - resume bullets, interview stories, and job-search packaging  
+- [05-Resume-and-Interview](./05-Resume-and-Interview/) - resume bullets, interview stories, and job-search packaging  
