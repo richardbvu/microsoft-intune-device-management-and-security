@@ -1,0 +1,11 @@
+Situation:
+In my Intune lab, I configured a compliance policy and a Conditional Access policy to test how Microsoft 365 access is affected when a device does not meet company requirements.
+
+Task:
+I wanted to validate the full flow from Intune compliance to Microsoft Entra Conditional Access. The goal was to show that a device marked noncompliant in Intune could affect access to Microsoft 365 when Conditional Access requires a compliant device.
+
+Action:
+I first confirmed the healthy state by creating a basic Windows compliance policy and verifying that INTUNE-WIN-01 reported as compliant. Then I created a Conditional Access policy for my pilot users that targeted Office 365 and required the device to be marked compliant. I kept the policy in Report-only mode so I could safely test the result without locking myself out. To simulate a realistic issue, I created a temporary compliance policy with a maximum OS version lower than the VM’s actual Windows build. That caused the device to become noncompliant. I then generated a Microsoft 365 sign-in as Mars Lopez and checked the Microsoft Entra sign-in logs to confirm that the Conditional Access policy would block access because the device was noncompliant.
+
+Result:
+This showed me how Intune compliance state can directly affect Microsoft 365 access through Conditional Access. I also learned that Report-only mode is useful for validating access policies safely before enforcing them. The main takeaway was that when a user has Microsoft 365 access issues, I should not only check the app or account. I also need to check device compliance, Conditional Access rules, and sign-in log evidence.

@@ -1,0 +1,86 @@
+Microsoft Intune Device Management and Security - Skills Proven
+
+Intune Device Enrollment and Endpoint Management:
+- Built and managed a Windows 11 pilot endpoint in a Microsoft Intune lab
+- Entra joined INTUNE-WIN-01 and enrolled it into Intune through MDM
+- Configured MDM user scope for the Intune pilot group
+- Validated device enrollment from both Intune admin center and Windows client views
+- Used device check-in and sync behavior to validate policy and app delivery
+
+Pilot Users, Groups, and Targeting:
+- Created and used pilot users for Intune testing, including Mars Lopez, Adri Castillo, Carol Mercer, Dan Toro, and Lena White
+- Created Intune scoping groups for pilot users, pilot devices, and exclusions
+- Used SG-Intune-Pilot-Users for user-targeted policy and app assignments
+- Used SG-Intune-Pilot-Devices for device-targeted Windows Update and RBAC scope assignments
+- Practiced assignment scoping to avoid applying policies broadly across the tenant
+
+Configuration and Endpoint Security Policies:
+- Created an Intune Settings Catalog policy for Microsoft Edge homepage behavior
+- Validated effective Edge policy behavior using endpoint-side testing
+- Troubleshot an Edge Home button issue caused by incomplete homepage policy configuration
+- Created an Endpoint security firewall policy for Windows pilot devices
+- Configured Domain, Private, and Public firewall profiles through Intune
+- Validated firewall policy success from Intune device status
+
+Compliance and Conditional Access:
+- Created a Windows compliance policy requiring firewall protection
+- Validated INTUNE-WIN-01 compliance state in Intune
+- Created a Conditional Access policy requiring a compliant device for Office 365 access
+- Used Report-only mode to safely test Conditional Access behavior without blocking access
+- Created and removed a temporary noncompliance policy to test access impact and remediation
+- Interpreted sign-in behavior and Conditional Access reporting without confusing report-only testing with enforced blocking
+
+Application Deployment:
+- Deployed Company Portal as a Microsoft Store app (new) from Intune
+- Assigned Company Portal as a Required app to SG-Intune-Pilot-Users
+- Validated app deployment status from Intune device install status
+- Confirmed Company Portal opened successfully on INTUNE-WIN-01 as the targeted pilot user
+- Connected app deployment behavior to user targeting, device enrollment, and endpoint validation
+
+Windows Update Management:
+- Created WU-Windows-Update-Ring-Pilot to manage Windows Update behavior for the pilot device
+- Assigned the update ring to SG-Intune-Pilot-Devices
+- Configured quality update behavior, feature update deferral, driver update behavior, active hours, user update options, and deadline settings
+- Validated Windows Update policy presence from the endpoint through Configured update policies
+- Troubleshot an Intune reporting mismatch where update ring settings initially showed errors before endpoint policy state and portal reporting refreshed
+- Confirmed final update ring status changed to Succeeded after device sync and report refresh
+
+RBAC and Delegated Administration:
+- Created SG-Intune-Helpdesk-Operators as a delegated Intune admin group
+- Added Carol Mercer as the delegated helpdesk operator
+- Assigned the built-in Help Desk Operator role through Intune RBAC
+- Scoped the role assignment to SG-Intune-Pilot-Devices
+- Validated that Carol Mercer could access scoped pilot device information
+- Confirmed least privilege by verifying Carol Mercer could not assign Intune roles
+- Demonstrated that admin group controls who receives permissions, role controls what actions are allowed, and scope group controls which devices those permissions apply to
+
+Operational and Lifecycle Awareness:
+- Reviewed Intune device actions including Sync, Restart, Retire, Wipe, Delete, Remote lock, Fresh Start, Autopilot Reset, Defender scan actions, BitLocker key rotation, and local admin password rotation
+- Performed safe device action review without running destructive actions against the active lab endpoint
+- Learned that Retire removes company data and Intune management while preserving personal data
+- Learned that Wipe factory resets the device and removes company and user data
+- Learned that Delete removes the Intune device record immediately and can trigger retire behavior for Windows devices
+- Learned that Autopilot Reset prepares a corporate device for reuse while preserving Entra and Intune management relationship
+
+Troubleshooting and Validation:
+- Troubleshot MDM enrollment prerequisite issues related to MDM user scope
+- Troubleshot Microsoft Edge homepage behavior by identifying missing dependent policy settings
+- Troubleshot compliance and Conditional Access behavior using temporary noncompliance testing
+- Troubleshot Windows Update ring reporting by comparing Intune report status against endpoint configured policy state
+- Practiced separating portal reporting delay from actual endpoint policy failure
+- Used evidence-based validation instead of assuming that initial Intune status always represented final device state
+
+Job-Relevant Skills Demonstrated:
+- Microsoft Intune endpoint administration
+- Microsoft Entra device and group targeting awareness
+- Windows 11 endpoint management
+- MDM enrollment validation
+- Compliance policy configuration
+- Conditional Access report-only testing
+- Endpoint security policy deployment
+- Required app deployment
+- Windows Update ring management
+- RBAC and least-privilege delegated administration
+- Helpdesk-style endpoint support actions
+- Intune troubleshooting and documentation
+- Portal-side and endpoint-side validation

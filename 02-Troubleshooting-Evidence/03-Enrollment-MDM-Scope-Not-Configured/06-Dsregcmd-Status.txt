@@ -1,0 +1,122 @@
+COMMAND: 
+dsregcmd /status
+
+
+OUTPUT:
++----------------------------------------------------------------------+
+| Device State                                                         |
++----------------------------------------------------------------------+
+
+             AzureAdJoined : YES
+          EnterpriseJoined : NO
+              DomainJoined : NO
+           Virtual Desktop : NOT SET
+               Device Name : INTUNE-WIN-01
+
++----------------------------------------------------------------------+
+| Device Details                                                       |
++----------------------------------------------------------------------+
+
+                  DeviceId : e3da48c3-4398-4ec1-ac76-946844cfba16
+                Thumbprint : 49DAE93A648D4879DD8835AB24196D498A4DD508
+ DeviceCertificateValidity : [ 2026-04-22 17:21:53.000 UTC -- 2036-04-22 17:51:53.000 UTC ]
+            KeyContainerId : 98980464-edf3-46ef-8ba9-9bee0727f98e
+               KeyProvider : Microsoft Platform Crypto Provider
+              TpmProtected : YES
+          DeviceAuthStatus : SUCCESS
+
++----------------------------------------------------------------------+
+| Tenant Details                                                       |
++----------------------------------------------------------------------+
+
+                TenantName : Default Directory
+                  TenantId : 98a58ea5-0948-4ea8-9aa7-28dc1194329b
+               AuthCodeUrl : https://login.microsoftonline.com/98a58ea5-0948-4ea8-9aa7-28dc1194329b/oauth2/authorize
+            AccessTokenUrl : https://login.microsoftonline.com/98a58ea5-0948-4ea8-9aa7-28dc1194329b/oauth2/token
+                    MdmUrl : https://enrollment.manage.microsoft.com/enrollmentserver/discovery.svc
+                 MdmTouUrl : https://portal.manage.microsoft.com/TermsofUse.aspx
+          MdmComplianceUrl : https://portal.manage.microsoft.com/?portalAction=Compliance
+               SettingsUrl :
+            JoinSrvVersion : 3.0
+                JoinSrvUrl : https://enterpriseregistration.windows.net/EnrollmentServer/device/
+                 JoinSrvId : urn:ms-drs:enterpriseregistration.windows.net
+             KeySrvVersion : 1.0
+                 KeySrvUrl : https://enterpriseregistration.windows.net/EnrollmentServer/key/
+                  KeySrvId : urn:ms-drs:enterpriseregistration.windows.net
+        WebAuthNSrvVersion : 1.0
+            WebAuthNSrvUrl : https://enterpriseregistration.windows.net/webauthn/98a58ea5-0948-4ea8-9aa7-28dc1194329b/
+             WebAuthNSrvId : urn:ms-drs:enterpriseregistration.windows.net
+    DeviceManagementSrvVer : 1.0
+    DeviceManagementSrvUrl : https://enterpriseregistration.windows.net/manage/98a58ea5-0948-4ea8-9aa7-28dc1194329b/
+     DeviceManagementSrvId : urn:ms-drs:enterpriseregistration.windows.net
+                   KerbSpn : adrs/enterpriseregistration.windows.net
+                   KerbUrl : https://login.microsoftonline.com/98a58ea5-0948-4ea8-9aa7-28dc1194329b/kerberos
+
++----------------------------------------------------------------------+
+| User State                                                           |
++----------------------------------------------------------------------+
+
+                    NgcSet : NO
+           WorkplaceJoined : NO
+             WamDefaultSet : YES
+       WamDefaultAuthority : organizations
+              WamDefaultId : https://login.microsoft.com
+            WamDefaultGUID : {B16898C6-A148-4967-9171-64D755DA8520} (AzureAd)
+
++----------------------------------------------------------------------+
+| SSO State                                                            |
++----------------------------------------------------------------------+
+
+                AzureAdPrt : YES
+      AzureAdPrtUpdateTime : 2026-04-24 16:01:15.000 UTC
+      AzureAdPrtExpiryTime : 2026-05-08 16:01:19.000 UTC
+       AzureAdPrtAuthority : https://login.microsoftonline.com/98a58ea5-0948-4ea8-9aa7-28dc1194329b
+             EnterprisePrt : NO
+    EnterprisePrtAuthority :
+                 OnPremTgt : NO
+                  CloudTgt : YES
+         KerbTopLevelNames : .windows.net,.windows.net:1433,.windows.net:3342,.azure.net,.azure.net:1433,.azure.net:3342
+
++----------------------------------------------------------------------+
+| Diagnostic Data                                                      |
++----------------------------------------------------------------------+
+
+        AadRecoveryEnabled : NO
+    Executing Account Name : AzureAD\MarsLopez, mlopez@vurichard420spam2outlook.onmicrosoft.com
+               KeySignTest : PASSED
+
+        DisplayNameUpdated : Managed by MDM
+          OsVersionUpdated : Managed by MDM
+           HostNameUpdated : YES
+
+      Last HostName Update : NONE
+
++----------------------------------------------------------------------+
+| IE Proxy Config for Current User                                     |
++----------------------------------------------------------------------+
+
+      Auto Detect Settings : YES
+    Auto-Configuration URL :
+         Proxy Server List :
+         Proxy Bypass List :
+
++----------------------------------------------------------------------+
+| WinHttp Default Proxy Config                                         |
++----------------------------------------------------------------------+
+
+               Access Type : DIRECT
+
++----------------------------------------------------------------------+
+| Ngc Prerequisite Check                                               |
++----------------------------------------------------------------------+
+
+            IsDeviceJoined : YES
+             IsUserAzureAD : YES
+             PolicyEnabled : YES
+          PostLogonEnabled : YES
+            DeviceEligible : NO
+        SessionIsNotRemote : NO
+            CertEnrollment : none
+              PreReqResult : WillNotProvision
+
+For more information, please visit https://www.microsoft.com/aadjerrors

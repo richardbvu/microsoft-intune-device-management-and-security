@@ -1,0 +1,10 @@
+[2026-04-27]
+Compliance and Conditional Access
+
+- Created a temporary compliance policy named COMP-Windows-Pilot-Test-Noncompliance to intentionally make INTUNE-WIN-01 fail compliance.
+- Used the Maximum OS version setting to simulate a device running a Windows build newer than the organization-approved version.
+- Confirmed INTUNE-WIN-01 was running Windows 11 Business version 25H2 with OS build 10.0.26200.8246.
+- Set the temporary maximum OS version to 10.0.26100.9999 so the device would be marked noncompliant.
+- Tested Microsoft 365 access as Mars Lopez while the Conditional Access policy remained in Report-only mode.
+- Reviewed Microsoft Entra sign-in logs and confirmed CA-Require-Compliant-Device-Pilot showed Report-only: Failure.
+- Verified that the access issue was caused by the device compliance state, not by the user account, license, or Microsoft 365 service access.

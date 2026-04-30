@@ -1,0 +1,3 @@
+- Built and validated a Microsoft Intune endpoint management lab for a Windows 11 pilot device, configuring Entra join, MDM enrollment, compliance policy, Conditional Access report-only testing, app deployment, firewall security policy, Windows Update ring management, and endpoint validation across Intune and Windows client views.
+
+- Implemented least-privilege Intune administration by assigning the built-in Help Desk Operator role to a delegated admin group, scoping access to pilot devices, and validating that the delegated user could support the managed endpoint while being restricted from higher-privilege actions such as Intune role assignment.

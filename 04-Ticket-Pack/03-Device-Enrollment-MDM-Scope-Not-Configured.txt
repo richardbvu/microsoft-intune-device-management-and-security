@@ -1,0 +1,42 @@
+TICKET:
+
+Device-Enrollment-MDM-Scope-Not-Configured
+
+Issue:
+During Windows pilot device setup, automatic MDM enrollment was not configured before the work/school sign-in step.
+
+Impact:
+If setup continued without correcting MDM user scope, INTUNE-WIN-01 could have joined Microsoft Entra without automatically enrolling into Intune. That would prevent the device from receiving Intune configuration policies, compliance policies, app deployments, and management actions.
+
+Initial Observations:
+- INTUNE-WIN-01 was being prepared as the pilot Windows device for Intune testing.
+- The setup flow had reached the “Set up for work or school” sign-in stage.
+- The pilot user account was ready to be used for Microsoft Entra join.
+- Automatic MDM enrollment had not yet been configured for the pilot users.
+- MDM user scope needed to include the pilot user group before completing the sign-in flow.
+
+Troubleshooting Steps:
+1. Paused the Windows work/school setup flow before signing in with the pilot user.
+2. Reviewed whether the device would only join Microsoft Entra or also automatically enroll into Intune.
+3. Confirmed that automatic Intune enrollment depends on MDM user scope.
+4. Opened the Intune automatic enrollment settings.
+5. Set MDM user scope to include the Intune pilot users group.
+6. Confirmed the selected pilot group was saved under MDM user scope.
+7. Returned to the Windows setup flow and signed in with Mars Lopez.
+8. Confirmed the device appeared in Microsoft Entra and Intune after setup completed.
+
+Root Cause:
+MDM user scope had not been configured before the pilot device reached the work/school sign-in step. Without that scope configured, the device could have joined Microsoft Entra without completing automatic Intune enrollment.
+
+Fix:
+Configured MDM user scope to include the Intune pilot users group before completing the Windows work/school setup flow.
+
+Validation:
+- MDM user scope showed the selected pilot group.
+- INTUNE-WIN-01 completed setup using Mars Lopez.
+- INTUNE-WIN-01 appeared in Microsoft Entra devices.
+- INTUNE-WIN-01 appeared in Intune All devices.
+- Later validation confirmed the device could check in and receive Intune management.
+
+Prevention Note:
+Before starting Microsoft Entra join for a Windows pilot device, verify that automatic MDM enrollment is configured and that the intended pilot user is included in MDM user scope.

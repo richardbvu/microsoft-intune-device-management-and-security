@@ -1,0 +1,14 @@
+Situation:
+In my Intune device management lab, I created a Windows Update ring named WU-Windows-Update-Ring-Pilot and assigned it to my pilot device group, SG-Intune-Pilot-Devices. The target device was INTUNE-WIN-01. After the device checked in, the Intune update ring report initially showed an Error status.
+
+Task:
+My goal was to determine whether the update ring actually failed or whether the Intune report was showing a temporary state before the endpoint finished applying the policy. I wanted to avoid changing a working policy too quickly.
+
+Action:
+I checked the setting-level details instead of relying only on the summary Error status. I saw that only some settings were reporting Error while other settings had succeeded, which told me the policy had at least partially reached the device. Then I checked INTUNE-WIN-01 locally under Windows Update configured policies and confirmed that the update settings were present and listed as Mobile Device Management policies. That showed the endpoint was receiving the update ring policy. I synced the device and waited for Intune reporting to refresh before making any policy changes.
+
+Result:
+After sync and report refresh, the update ring status changed from Error to Succeeded. The issue was not a broken update ring configuration. It was a timing mismatch between Intune reporting and the endpoint policy state. No policy change was required.
+
+Interview Summary:
+This taught me not to rely only on the first Intune report status. I compared portal reporting against endpoint evidence, checked setting-level details, validated the policy locally on the device, synced the endpoint, and confirmed the report updated successfully. It was a good example of troubleshooting Intune policy timing instead of immediately changing a working configuration.

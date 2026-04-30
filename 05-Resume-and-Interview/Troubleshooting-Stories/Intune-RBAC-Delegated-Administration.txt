@@ -1,0 +1,18 @@
+Intune RBAC Delegated Administration
+
+Situation:
+In my Intune device management lab, I wanted to practice delegated administration without giving a helpdesk-style user broad admin access.
+
+Task:
+I needed to use Intune RBAC to give Carol Mercer limited Help Desk Operator permissions for the pilot device scope, while proving she could not perform higher-level admin actions.
+
+Action:
+I created SG-Intune-Helpdesk-Operators and added Carol Mercer to the group. I assigned the built-in Help Desk Operator role to that admin group and scoped the assignment to SG-Intune-Pilot-Devices. This meant the role controlled what Carol could do, the admin group controlled who received the role, and the scope group controlled which devices her permissions applied to.
+
+I then signed in as Carol Mercer to the Intune admin center. I confirmed she could access scoped pilot device information for INTUNE-WIN-01. I also tested least privilege by checking Intune role assignments, where the Assign action was unavailable, proving she could not delegate Intune roles.
+
+Result:
+The RBAC setup worked as intended. Carol Mercer had limited helpdesk permissions for the pilot device scope, but not broad tenant-wide admin access. This showed how delegated administration uses RBAC to give enough access for support tasks without giving more privilege than needed.
+
+Interview Summary:
+This lab helped me understand that delegated administration is the concept of giving limited admin powers, while RBAC is the technical method used to enforce it. In a real helpdesk environment, the scope might include both users and devices, but in my lab I intentionally kept the assignment device-scoped to match the pilot device management scenario.

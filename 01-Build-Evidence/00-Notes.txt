@@ -1,0 +1,114 @@
+[04-22-2026]
+Pilot Users Groups and Scoping
+
+Primary pilot users:
+- Mars Lopez
+- Adri Castillo
+- Carol Mercer
+
+Exclusion test user:
+- Dan Toro
+
+Spare user:
+- Lena White
+
+Groups:
+- SG-Intune-Pilot-Users
+- SG-Intune-Exclude-Users
+- SG-Intune-Pilot-Devices
+
+Planned future targeting:
+- Configuration and security policies will target SG-Intune-Pilot-Users
+- Compliance policy will target SG-Intune-Pilot-Users
+- Application deployment will target SG-Intune-Pilot-Users and/or SG-Intune-Pilot-Devices depending on test design
+- Exclusion testing will use SG-Intune-Exclude-Users
+- Device-based assignments later can use SG-Intune-Pilot-Devices
+
+[2026-04-22]
+Pilot Device and Entra Join
+
+- Created a new Windows VM for Intune learning instead of reusing W11VM from the hybrid lab.
+- Used the Windows “Set up for work or school” path to join the device with licensed pilot user Mars Lopez.
+- Configured automatic enrollment before continuing the join flow by setting MDM user scope for the pilot group and WIP user scope to None.
+- Confirmed successful sign-in to the desktop as Mars Lopez on the new pilot device.
+- Verified the device appeared in Microsoft Entra devices as INTUNE-WIN-01.
+- Verified the device appeared in Intune All devices with Mars Lopez associated as the primary/enrolling user.
+- Kept this VM as the clean Intune learning device and kept W11VM separate for hybrid/on-prem use.
+
+[2026-04-24]
+Intune Enrollment and Validation
+
+- Verified the pilot device INTUNE-WIN-01 was successfully enrolled and visible in Intune device management.
+- Ran dsregcmd /status on the device to validate the Microsoft Entra join state from the device side.
+- Confirmed the device was connected to the work or school account through Windows account settings.
+- Reviewed the Intune device overview page to validate the enrolled device details and user association.
+- Ran a manual Sync action from Intune to force a device check-in instead of waiting for the next normal refresh cycle.
+- Refreshed the device page and confirmed the Last contact value changed after sync.
+- Used this section to prove the device is not just created, but actually healthy, enrolled, and checking in correctly.
+
+[2026-04-24]
+Configuration Policy
+
+- Created the first Intune configuration policy using Settings Catalog for Windows 10 and later.
+- Built CFG-Edge-Home-Page-Pilot and assigned it to SG-Intune-Pilot-Users for the Mars Lopez pilot device path.
+- Configured the homepage URL policy for https://portal.office.com and validated that the policy object was created successfully.
+- Tested the policy on INTUNE-WIN-01 and found that clicking the Home button did not open the expected site.
+- Used edge://policy to validate the applied Edge policies on the device instead of relying only on browser behavior.
+- Identified that HomepageIsNewTabPage was still true, which prevented the configured homepage URL from being used by the Home button.
+- Updated the policy by disabling Set the new tab page as the home page, synced the device, and confirmed the Home button then opened portal.office.com correctly.
+
+[2026-04-27]
+Security Policy Deployment
+
+- Created an Endpoint Security firewall policy named SEC-Windows-Firewall-Pilot for the enrolled Windows pilot device.
+- Used the Windows Firewall profile instead of another Settings Catalog policy to practice a purpose-built Intune security policy type.
+- Configured firewall profile settings and assigned the policy to SG-Intune-Pilot-Users.
+- Validated that INTUNE-WIN-01 eventually reported the firewall policy as succeeded in Intune.
+- Confirmed that Intune policy reporting can take time after device sync and should be checked from the policy status view.
+- Used this section to compare general configuration policy deployment with endpoint security policy deployment.
+
+[2026-04-27]
+Compliance and Conditional Access
+
+- Created a Windows compliance policy named COMP-Windows-Pilot-Basic-Compliance for the pilot Intune device.
+- Configured the compliance policy to require Windows Firewall so the device had a simple, realistic compliance requirement.
+- Assigned the compliance policy to SG-Intune-Pilot-Users and confirmed INTUNE-WIN-01 reported as compliant.
+- Created a Conditional Access policy named CA-Require-Compliant-Device-Pilot targeting the pilot users group.
+- Targeted Office 365 as the cloud app so the policy could be tested through normal Microsoft 365 web access.
+- Configured the grant control to require the device to be marked as compliant.
+- Left the Conditional Access policy in Report-only mode to validate the result safely before enforcing access restrictions.
+- Generated a Microsoft 365 sign-in as Mars Lopez and reviewed the sign-in logs to confirm the Conditional Access policy evaluation.
+
+[2026-04-27]
+Application Deployment
+
+- Removed the temporary Folder 5 noncompliance test policy before starting the Folder 6 application deployment baseline.
+- Confirmed INTUNE-WIN-01 returned to compliant status after the temporary noncompliance policy was removed.
+- Deployed Company Portal as a Microsoft Store app (new) from the Intune admin center.
+- Assigned Company Portal as a Required app to SG-Intune-Pilot-Users.
+- Validated that INTUNE-WIN-01 appeared in Company Portal device install status.
+- Opened Company Portal successfully on INTUNE-WIN-01 while signed in as Mars Lopez.
+
+[2026-04-28]
+Windows Update Management
+
+- Created WU-Windows-Update-Ring-Pilot in the Intune admin center to manage Windows Update behavior for the pilot Windows device.
+- Assigned the update ring to SG-Intune-Pilot-Devices so INTUNE-WIN-01 receives update policy through device targeting.
+- Configured quality updates with no deferral so security and reliability updates are not intentionally delayed.
+- Configured feature update deferral to 30 days to represent a safer staged rollout model for larger Windows version changes.
+- Blocked Windows driver updates to reduce the risk of unexpected driver changes on the lab VM.
+- Configured active hours, user update options, notification behavior, and update deadline settings as part of the pilot update policy.
+- Validated from the endpoint that Windows Update policies appeared under Configured update policies with Type listed as Mobile Device Management.
+- Confirmed that update ring policy delivery and Intune reporting can update on different timelines, requiring both portal-side and endpoint-side validation.
+
+[2026-04-28]
+RBAC and Delegated Administration
+
+- Created SG-Intune-Helpdesk-Operators as the delegated Intune administration group for helpdesk-style access.
+- Added Carol Mercer to SG-Intune-Helpdesk-Operators so she receives the assigned Intune Help Desk Operator role.
+- Assigned the Help Desk Operator role through Intune RBAC instead of using Global Administrator or Intune Administrator privileges.
+- Scoped the role assignment to SG-Intune-Pilot-Devices so delegated permissions apply only to the pilot device scope.
+- Validated the RBAC model: admin group controls who receives permissions, scope group controls which users/devices those permissions apply to, and role controls what actions are allowed.
+- Signed in as Carol Mercer and confirmed she could access scoped Intune helpdesk functionality for the pilot device.
+- Confirmed least privilege by verifying Carol Mercer could not assign Intune tenant roles because role assignment is beyond Help Desk Operator privileges.
+- This build demonstrates delegated Intune administration using limited role-based access instead of broad tenant-wide admin access.

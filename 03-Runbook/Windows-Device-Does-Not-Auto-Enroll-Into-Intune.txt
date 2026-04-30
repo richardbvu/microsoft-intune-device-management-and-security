@@ -1,0 +1,152 @@
+# Windows Device Does Not Auto-Enroll Into Intune
+
+## Purpose
+
+Provide a repeatable troubleshooting process for Windows devices that are expected to join Microsoft Entra and automatically enroll into Intune, but do not complete Intune enrollment because MDM user scope is missing, incorrect, or does not include the affected user.
+
+## Scope
+
+Use this runbook when a Windows 10 or Windows 11 device is expected to become Intune-managed during the work or school setup flow, but the device does not appear in Intune or does not receive Intune management.
+
+This runbook applies to:
+
+- Microsoft Entra joined Windows devices
+- Intune automatic enrollment
+- MDM user scope issues
+- Pilot user enrollment testing
+- Devices that appear in Microsoft Entra but not Intune
+
+## Common Symptoms
+
+- Device appears in Microsoft Entra but not in Intune.
+- Device completes work or school setup but does not receive Intune policies.
+- User can sign in with a work account, but the device is not managed by Intune.
+- Intune All devices does not show the expected device.
+- Configuration, compliance, or app policies do not apply.
+- The pilot user was not included in MDM user scope before device setup.
+- The device joined Microsoft Entra, but automatic MDM enrollment did not complete.
+
+## Quick Rule
+
+If a Windows device is expected to auto-enroll into Intune, verify MDM user scope before troubleshooting policy delivery, compliance, app deployment, or Conditional Access.
+
+## Troubleshooting Steps
+
+### 1. Confirm The Device Should Auto-Enroll
+
+Determine whether the device is supposed to enroll automatically during Microsoft Entra join.
+
+Check:
+
+- Is the device using the Windows work or school setup flow?
+- Is the user signing in with a licensed work or school account?
+- Is the device expected to become Microsoft Entra joined?
+- Is the device expected to appear in Intune automatically?
+
+### 2. Confirm The Pilot User Is In Scope
+
+Verify the user account being used for setup.
+
+Check:
+
+- The user exists in Microsoft Entra.
+- The user has the required Microsoft 365 or Intune license.
+- The user is part of the intended Intune pilot users group.
+- The user is not excluded from automatic enrollment scope.
+
+### 3. Check MDM User Scope
+
+Open the Windows automatic enrollment settings.
+
+Path:
+
+Intune admin center > Devices > Device onboarding > Enrollment > Windows > Automatic Enrollment
+
+Check:
+
+- MDM user scope is not set to None.
+- If MDM user scope is set to Some, the correct pilot group is selected.
+- If MDM user scope is set to All, that setting is intentional.
+- WIP user scope is set to None unless there is a specific legacy reason to use it.
+
+### 4. Correct MDM User Scope
+
+If MDM user scope is missing or incorrect, correct it before continuing device setup.
+
+Corrective actions:
+
+- Set MDM user scope to Some.
+- Select the Intune pilot users group.
+- Confirm the pilot user is a member of that group.
+- Leave WIP user scope set to None for this lab.
+- Save the automatic enrollment setting.
+
+### 5. Complete The Work Or School Setup Flow
+
+Return to the Windows device and continue setup using the licensed pilot user.
+
+Check:
+
+- The user signs in successfully.
+- Windows completes setup.
+- The device uses the intended pilot device name.
+- The desktop loads under the pilot user account.
+
+### 6. Verify The Device Appears In Intune
+
+After setup completes, confirm that the device appears as an Intune-managed device.
+
+Path:
+
+Intune admin center > Devices > All devices
+
+Check:
+
+- Device name
+- Primary user
+- Enrolled by
+- Ownership
+- Compliance state
+- Last check-in or last contact
+- Management state
+
+### 7. Validate Join State From The Device
+
+On the Windows device, open Command Prompt and run:
+
+dsregcmd /status
+
+Check:
+
+- AzureAdJoined is YES
+- DomainJoined is NO for a cloud-only Microsoft Entra joined pilot device
+- DeviceAuthStatus is SUCCESS
+
+### 8. Confirm The Device Can Be Managed
+
+Confirm the device can communicate with Intune and later receive policies.
+
+Check:
+
+- The device can sync or check in.
+- The device appears in Intune reports.
+- Later configuration or compliance policies can target the device.
+
+## Validation
+
+The issue is resolved when:
+
+- MDM user scope includes the correct pilot user group.
+- The pilot user has the required license.
+- The device completes Microsoft Entra join.
+- The device appears in Intune All devices.
+- The device can check in or sync.
+- The device can receive Intune policies later.
+
+## Prevention Note
+
+Before starting Windows pilot device setup, verify licensing, pilot group membership, MDM user scope, and automatic enrollment settings. This prevents devices from joining Microsoft Entra without becoming Intune-managed.
+
+## Lab Scenario Summary
+
+In this lab, the issue was identified before completing the Windows work or school sign-in flow. Automatic MDM enrollment had not been configured yet, so setup was paused. MDM user scope was configured to include the pilot user group, then setup continued with Mars Lopez. After setup, INTUNE-WIN-01 appeared in Intune and the final state was validated with dsregcmd and Intune device evidence.

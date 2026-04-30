@@ -1,0 +1,25 @@
+Microsoft Intune Device Management and Security Lab
+
+Built and validated a Microsoft Intune lab to simulate real-world Windows endpoint management, device security, compliance, application deployment, update management, and delegated administration scenarios.
+
+Performed core Microsoft Intune operations including Microsoft Entra joined device enrollment, MDM user scope configuration, pilot user and device group targeting, Settings Catalog policy deployment, Endpoint security firewall policy deployment, compliance policy validation, Conditional Access report-only testing, Microsoft Store app deployment, Windows Update ring configuration, and scoped Help Desk Operator administration through Intune RBAC.
+
+Executed hands-on troubleshooting scenarios focused on endpoint management and policy behavior, including:
+- resolving a prevented Intune auto-enrollment issue caused by missing MDM user scope configuration
+- troubleshooting Microsoft Edge homepage behavior caused by incomplete related homepage policy settings
+- validating Microsoft 365 access impact from noncompliant device state using Conditional Access report-only mode
+- troubleshooting Windows Update ring reporting errors that cleared after endpoint policy state and Intune reporting refreshed
+
+Documented all work using structured build evidence, troubleshooting notes, support-style tickets, reusable runbooks, resume bullets, skills summaries, and interview-ready troubleshooting stories aligned to real endpoint administration and entry-level IT support workflows.
+
+Demonstrated understanding of:
+- Microsoft Intune endpoint administration
+- Microsoft Entra joined device enrollment and validation
+- MDM scope configuration and device check-in behavior
+- user-targeted and device-targeted Intune assignments
+- Windows configuration and endpoint security policy deployment
+- compliance policy and Conditional Access report-only validation
+- Microsoft Store app deployment through Intune
+- Windows Update ring configuration and reporting behavior
+- Intune RBAC, least privilege, and delegated administration
+- portal-side and endpoint-side troubleshooting validation

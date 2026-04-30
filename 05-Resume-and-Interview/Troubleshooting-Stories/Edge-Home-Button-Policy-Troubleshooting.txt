@@ -1,0 +1,13 @@
+Situation:
+In my Microsoft Intune lab, I deployed a Settings Catalog policy to a pilot Windows device so that Microsoft Edge would open the company homepage when the user clicked the Home button.
+
+Task:
+I needed to confirm that the policy actually worked on the enrolled pilot device and figure out why the browser behavior did not match what I configured in Intune.
+
+Action:
+I created the Edge configuration policy, assigned it to my pilot users group, synced the device, and tested it on the pilot VM. When the Home button did not open the expected site, I did not assume enrollment or sync had failed. Instead, I checked the policy more closely from the device side by using edge://policy to see which Edge policies were actually applied. That helped me narrow the issue down to policy behavior instead of general Intune failure. I found that Edge was still using its default New Tab page behavior for the Home button, which meant my configured homepage URL was not being used the way I expected. I then corrected the policy, synced the device again, and retested the result.
+
+Result:
+After the policy change, the Home button opened the configured company homepage correctly. The main thing I learned was that successful policy deployment is not just about syncing the device. It is also about validating the exact behavior on the endpoint and checking the effective policy state when the result does not match expectations.
+
+I deployed an Intune Edge policy in my lab, but the browser did not behave the way I expected. Instead of assuming the device had not synced, I validated the effective policy on the endpoint with edge://policy, found that Edge was still using New Tab behavior for the Home button, corrected the policy, synced again, and confirmed the fix. That taught me to validate the actual applied policy state on the device, not just trust that an assignment means the setting will behave the way I first assumed.

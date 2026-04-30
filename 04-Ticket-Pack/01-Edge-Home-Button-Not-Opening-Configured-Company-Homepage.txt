@@ -1,0 +1,39 @@
+TICKET:
+Edge Home Button Not Opening Configured Company Homepage
+
+Issue:
+Microsoft Edge on INTUNE-WIN-01 did not open the configured company homepage when the Home button was clicked after Intune policy deployment.
+
+Impact:
+The expected browser configuration did not match the actual user experience on the pilot device, which could cause confusion during policy validation and reduce confidence in Intune policy delivery.
+
+Initial Observations:
+- CFG-Edge-Home-Page-Pilot was created and assigned to SG-Intune-Pilot-Users.
+- INTUNE-WIN-01 was enrolled and associated with Mars Lopez.
+- The homepage URL policy was present in edge://policy.
+- Clicking the Home button did not open https://portal.office.com.
+
+Troubleshooting Steps:
+1. Confirmed the configuration profile existed in Intune and was assigned to the pilot user group.
+2. Synced INTUNE-WIN-01 from Intune to force a device check-in.
+3. Closed and reopened Microsoft Edge on the pilot device.
+4. Opened edge://policy to verify which managed Edge policies were actually applied.
+5. Confirmed HomepageLocation was present with https://portal.office.com.
+6. Found that the Home button was still following Edge's New Tab page behavior.
+7. Reviewed the policy configuration and identified that the setting controlling New Tab as Home had not been configured correctly.
+8. Updated the policy so the Home button would use the configured homepage URL instead of the New Tab page.
+9. Synced the device again and retested Edge behavior.
+
+Root Cause:
+The Home button was still set to use Edge's default New Tab page, so it did not open the configured company homepage until that behavior was explicitly disabled.
+
+Fix:
+Updated CFG-Edge-Home-Page-Pilot so the Home button used the configured homepage URL and no longer followed the default New Tab page behavior.
+
+Validation:
+- edge://policy showed the corrected managed policy state.
+- Clicking the Home button on INTUNE-WIN-01 opened https://portal.office.com successfully.
+- The browser behavior matched the intended Intune configuration after the second sync.
+
+Prevention Note:
+When validating Edge homepage behavior through Intune, check related Home button settings together and confirm the effective result with edge://policy instead of relying only on browser behavior.

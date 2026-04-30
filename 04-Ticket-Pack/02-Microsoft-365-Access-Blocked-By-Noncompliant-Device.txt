@@ -1,0 +1,44 @@
+TICKET:
+
+Microsoft-365-Access-Blocked-By-Noncompliant-Device
+
+Issue:
+Mars Lopez was unable to meet the Microsoft 365 access requirement because the Intune-managed device INTUNE-WIN-01 was marked noncompliant.
+
+Impact:
+The user would be blocked from accessing Microsoft 365 resources from the affected device if the Conditional Access policy were enforced. This could prevent access to Outlook, SharePoint, and other Office 365 services until the device returned to a compliant state.
+
+Initial Observations:
+- INTUNE-WIN-01 was enrolled in Intune and associated with Mars Lopez.
+- A Conditional Access policy named CA-Require-Compliant-Device-Pilot required a compliant device for Office 365 access.
+- The Conditional Access policy was configured in Report-only mode for safe validation.
+- A temporary compliance policy named COMP-Windows-Pilot-Test-Noncompliance was assigned to SG-Intune-Pilot-Users.
+- INTUNE-WIN-01 was running Windows 11 Business version 25H2, OS build 10.0.26200.8246.
+- The temporary compliance policy allowed a maximum OS version of 10.0.26100.9999, which made INTUNE-WIN-01 fail the OS version requirement.
+
+Troubleshooting Steps:
+1. Confirmed INTUNE-WIN-01 was enrolled in Intune and associated with Mars Lopez.
+2. Reviewed the temporary compliance policy assigned to SG-Intune-Pilot-Users.
+3. Confirmed the policy used Maximum OS version 10.0.26100.9999.
+4. Compared the allowed maximum OS version against the device OS build, 10.0.26200.8246.
+5. Verified that the device was expected to become noncompliant because its OS build was newer than the approved maximum version.
+6. Reviewed the Conditional Access policy CA-Require-Compliant-Device-Pilot.
+7. Confirmed the policy targeted SG-Intune-Pilot-Users and Office 365.
+8. Confirmed the grant control required the device to be marked as compliant.
+9. Generated a Microsoft 365 sign-in test as Mars Lopez.
+10. Reviewed the Microsoft Entra sign-in logs to confirm the Conditional Access report-only result.
+
+Root Cause:
+INTUNE-WIN-01 was marked noncompliant because its Windows build was newer than the maximum OS version allowed by the temporary compliance policy. Since the Conditional Access policy required a compliant device for Office 365 access, Microsoft 365 access would be blocked while the device remained noncompliant.
+
+Fix:
+Removed or changed the temporary maximum OS version requirement so INTUNE-WIN-01 no longer failed compliance based on its Windows build.
+
+Validation:
+- INTUNE-WIN-01 returned to a compliant state after the temporary compliance requirement was removed or corrected.
+- A new Microsoft 365 sign-in test was performed as Mars Lopez.
+- Microsoft Entra sign-in logs showed the Conditional Access policy evaluation changed from report-only failure/would block to report-only success/would allow.
+- Microsoft 365 access worked from the compliant device.
+
+Prevention Note:
+Before enforcing Conditional Access policies that require compliant devices, validate compliance policy settings in Report-only mode, confirm pilot devices report the expected compliance state, and avoid broad rollout until sign-in logs show the expected access result.

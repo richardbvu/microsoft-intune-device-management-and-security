@@ -1,0 +1,10 @@
+[2026-04-24]
+Configuration and Security Policy Deployment
+
+- Deployed CFG-Edge-Home-Page-Pilot through Intune Settings Catalog to configure Microsoft Edge homepage behavior on INTUNE-WIN-01.
+- Confirmed the policy was assigned to SG-Intune-Pilot-Users and targeted the Mars Lopez pilot device path.
+- Found that HomepageLocation alone was not enough to make the Home button open the configured company homepage.
+- Used edge://policy to verify the effective Microsoft Edge policy state on the device instead of relying only on the visible browser behavior.
+- Identified that Edge was still treating the New Tab page as the Home button target, so the configured homepage URL was not being used.
+- Corrected the policy by configuring the related homepage settings together, including disabling New Tab as Home.
+- Validated that the corrected policy state made the Home button open https://portal.office.com as intended.

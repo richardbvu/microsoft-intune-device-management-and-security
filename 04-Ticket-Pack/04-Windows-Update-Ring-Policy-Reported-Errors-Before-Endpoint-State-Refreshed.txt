@@ -1,0 +1,44 @@
+TICKET:
+Windows Update ring policy reported errors before endpoint state refreshed
+
+Issue:
+The Intune Windows Update ring policy WU-Windows-Update-Ring-Pilot initially reported an Error status for INTUNE-WIN-01 after deployment.
+
+Impact:
+The policy appeared partially failed in the Intune admin center, which could have led to unnecessary policy changes or removal of valid Windows Update settings. This created uncertainty about whether the update ring had actually applied to the managed pilot device.
+
+Initial Observations:
+WU-Windows-Update-Ring-Pilot was assigned to SG-Intune-Pilot-Devices.
+INTUNE-WIN-01 eventually appeared in the update ring device status report.
+The device status initially showed Error.
+Setting-level details showed several update ring settings reporting Error while other settings showed Succeeded.
+The endpoint later showed configured Windows Update policies with Type listed as Mobile Device Management.
+After device sync and report refresh, the previously errored settings changed to Succeeded.
+
+Troubleshooting Steps:
+1. Confirmed WU-Windows-Update-Ring-Pilot was assigned to SG-Intune-Pilot-Devices.
+2. Confirmed INTUNE-WIN-01 was the intended pilot device for the update ring.
+3. Checked the update ring device status report in the Intune admin center.
+4. Opened setting-level details instead of assuming the entire update ring failed.
+5. Identified that some settings showed Error while other settings showed Succeeded.
+6. Checked INTUNE-WIN-01 locally under Windows Update configured policies.
+7. Confirmed the endpoint showed update policies managed by Mobile Device Management.
+8. Verified that the local endpoint policy state showed the update ring settings had reached the device.
+9. Synced INTUNE-WIN-01 from the device.
+10. Allowed time for Intune reporting to refresh.
+11. Rechecked the update ring report and confirmed the settings changed from Error to Succeeded.
+
+Root Cause:
+The error was caused by timing mismatch between Intune reporting and endpoint policy state refresh. The update ring settings had reached INTUNE-WIN-01 locally, but the Intune report initially showed temporary setting-level errors before the portal reporting caught up.
+
+Fix:
+No policy configuration change was required. The device was synced, endpoint policy state was validated locally, and the Intune report was allowed time to refresh.
+
+Validation:
+INTUNE-WIN-01 showed configured Windows Update policies locally with Type listed as Mobile Device Management.
+The update ring device status report later changed from Error to Succeeded.
+The previously errored setting-level entries also changed to Succeeded.
+This confirmed the update ring policy applied successfully and the original error was a reporting/state timing issue, not a broken policy configuration.
+
+Prevention Note:
+Do not immediately change or delete an Intune policy when the first report shows Error. First check setting-level details, validate the endpoint-side configured policies, sync the device, and allow time for reporting to refresh. Intune portal reporting and local endpoint policy state may not update at the same time.

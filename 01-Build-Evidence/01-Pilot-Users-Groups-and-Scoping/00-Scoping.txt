@@ -1,0 +1,22 @@
+Primary pilot users:
+- Mars Lopez
+- Adri Castillo
+- Carol Mercer
+
+Exclusion test user:
+- Dan Toro
+
+Spare user:
+- Lena White
+
+Groups:
+- SG-Intune-Pilot-Users
+- SG-Intune-Exclude-Users
+- SG-Intune-Pilot-Devices
+
+Planned future targeting:
+- Configuration and security policies will target SG-Intune-Pilot-Users
+- Compliance policy will target SG-Intune-Pilot-Users
+- Application deployment will target SG-Intune-Pilot-Users and/or SG-Intune-Pilot-Devices depending on test design
+- Exclusion testing will use SG-Intune-Exclude-Users
+- Device-based assignments later can use SG-Intune-Pilot-Devices

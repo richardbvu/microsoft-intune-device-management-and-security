@@ -1,0 +1,92 @@
+# Troubleshoot Intune Windows Update Ring Reporting Delay
+
+## Purpose
+Provide a repeatable process for troubleshooting an Intune Windows Update ring that initially reports errors even though the endpoint may still be processing or applying the policy locally.
+
+## Scope
+This runbook applies to Intune-managed Windows devices receiving Windows Update ring policies. It is especially useful when the Intune admin center shows an Error status, but the endpoint may show that Windows Update policies are configured through Mobile Device Management.
+
+## Common Symptoms
+- A Windows Update ring shows Error for a managed device.
+- The device appears in the update ring device status report after a delay.
+- Some setting-level entries show Error while other settings show Succeeded.
+- The endpoint later shows configured Windows Update policies.
+- The endpoint lists the policy type as Mobile Device Management.
+- After sync and report refresh, the Intune report may change from Error to Succeeded.
+
+## Quick Rule
+Do not assume the update ring failed based only on the first Intune report. Compare Intune reporting with endpoint-side configured policies before changing the policy.
+
+## Troubleshooting Steps
+
+### 1. Confirm the update ring assignment
+In the Intune admin center, open the Windows Update ring and confirm it is assigned to the intended target group.
+
+For this lab:
+- Policy: WU-Windows-Update-Ring-Pilot
+- Target group: SG-Intune-Pilot-Devices
+- Target device: INTUNE-WIN-01
+
+### 2. Confirm the device is in the target group
+Verify that INTUNE-WIN-01 is a member of SG-Intune-Pilot-Devices.
+
+If the device is not in the target group, the update ring will not apply.
+
+### 3. Check device status in the update ring report
+Open the update ring device status report and look for INTUNE-WIN-01.
+
+If the device does not appear immediately, allow time for assignment evaluation and reporting.
+
+### 4. Review setting-level details
+Open the affected device in the update ring report.
+
+Check whether:
+- the entire policy failed, or
+- only some settings show Error
+
+Do not assume a summary Error means the full policy failed.
+
+### 5. Validate from the endpoint
+On the Windows device, open:
+
+Settings > Windows Update > Advanced options > Configured update policies
+
+Confirm whether update policies appear locally.
+
+If the policy type shows Mobile Device Management, the device is receiving update policy from Intune.
+
+### 6. Sync the device
+On the endpoint, sync the work or school account:
+
+Settings > Accounts > Access work or school > connected account > Info > Sync
+
+Optionally, also sync the device from the Intune admin center.
+
+### 7. Wait for reporting to refresh
+Allow time for Intune reporting to update after the device syncs.
+
+A recent device check-in does not always mean the update ring report has fully refreshed.
+
+### 8. Recheck the update ring report
+Return to the update ring report and reopen the affected device.
+
+Confirm whether the setting-level errors changed to Succeeded.
+
+### 9. Decide whether a policy change is needed
+If the endpoint shows the policy locally and the Intune report later changes to Succeeded, no policy change is required.
+
+If the report continues to show Error after a reasonable wait, review assignment, device eligibility, policy conflicts, and the specific setting-level errors before changing the update ring.
+
+## Validation
+The issue is resolved when:
+- INTUNE-WIN-01 appears in the update ring report
+- The report changes from Error to Succeeded
+- Setting-level entries show Succeeded
+- Windows Update configured policies appear on the endpoint
+- The endpoint shows the policies as Mobile Device Management
+
+## Prevention Note
+When Intune reporting and endpoint policy state do not match, avoid making immediate policy changes. First validate the policy assignment, check setting-level status, confirm endpoint configured policies, sync the device, and allow reporting time to refresh.
+
+## Lab Scenario Summary
+In this lab, WU-Windows-Update-Ring-Pilot initially reported errors for INTUNE-WIN-01 in the Intune admin center. Setting-level review showed only some settings reporting Error while others succeeded. Endpoint validation later showed the Windows Update settings were present locally as Mobile Device Management policies. After syncing the device and allowing the report to refresh, the update ring status changed to Succeeded. No policy configuration change was required.

@@ -1,0 +1,10 @@
+[2026-04-24]
+Device Enrollment MDM Scope Not Configured
+
+- Identified a missed enrollment prerequisite before completing the Windows work/school setup flow for INTUNE-WIN-01.
+- Confirmed that Microsoft Entra join and Intune automatic enrollment are related but separate parts of the device onboarding process.
+- Paused the setup before signing in as Mars Lopez so MDM user scope could be configured first.
+- Configured MDM user scope to include the Intune pilot users group instead of leaving automatic enrollment unavailable for the pilot user.
+- Verified INTUNE-WIN-01 appeared in Intune after the corrected enrollment scope was in place.
+- Used dsregcmd validation to confirm the final device join state after setup.
+- Documented this as a prevented enrollment issue rather than a full failed enrollment after the fact.

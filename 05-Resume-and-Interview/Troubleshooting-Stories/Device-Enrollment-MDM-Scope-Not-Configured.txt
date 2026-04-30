@@ -1,0 +1,13 @@
+Device Enrollment MDM Scope Not Configured Interview Story
+
+Situation:
+In my Intune lab, I was setting up a new Windows pilot device through the work or school setup flow so it could join Microsoft Entra and become Intune-managed.
+
+Task:
+Before completing the device sign-in, I needed to make sure the device would not only join Microsoft Entra, but also automatically enroll into Intune so it could receive policies, compliance evaluation, apps, and management actions.
+
+Action:
+While the VM was at the work or school sign-in stage, I realized automatic MDM enrollment had not been configured yet. Instead of continuing and risking a device that joined Microsoft Entra but did not enroll into Intune, I paused the setup and reviewed the enrollment prerequisites. I confirmed that MDM user scope controls which users can automatically enroll Windows devices into Intune. I then configured MDM user scope to include the Intune pilot users group, left WIP scope disabled, and continued setup with Mars Lopez as the licensed pilot user. After setup completed, I verified that INTUNE-WIN-01 appeared in Intune and validated the device state with dsregcmd.
+
+Result:
+The device successfully enrolled into Intune after the MDM scope prerequisite was corrected. This helped me understand that Microsoft Entra join and Intune enrollment are connected but not the same thing. It also gave me a practical troubleshooting habit: before assuming policy delivery is broken, first verify that the device is actually enrolled and that automatic enrollment scope was configured correctly.

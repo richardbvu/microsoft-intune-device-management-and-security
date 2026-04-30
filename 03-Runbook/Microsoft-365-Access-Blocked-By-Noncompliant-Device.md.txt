@@ -1,0 +1,184 @@
+# Microsoft 365 Access Blocked By Noncompliant Device
+
+## Purpose
+
+Provide a repeatable process for troubleshooting Microsoft 365 access issues caused by an Intune-managed device being marked noncompliant while Conditional Access requires a compliant device.
+
+## Scope
+
+Use this runbook when a user cannot access Microsoft 365 resources such as Outlook, SharePoint, or Office.com and the environment uses Conditional Access policies that require compliant devices.
+
+This runbook applies to:
+- Microsoft Intune managed Windows devices
+- Microsoft Entra Conditional Access
+- Microsoft 365 / Office 365 access issues
+- Report-only or enforced Conditional Access policies
+
+## Common Symptoms
+
+- User cannot access Microsoft 365 from a specific device.
+- Sign-in logs show a Conditional Access failure or report-only failure.
+- Device shows Noncompliant in Intune.
+- Compliance policy status shows one or more failed settings.
+- User can sign in from another compliant device but not from the affected device.
+- Microsoft 365 access works while Conditional Access is in Report-only mode, but logs show the policy would block access.
+
+## Quick Rule
+
+If Conditional Access requires a compliant device, always check the device compliance state in Intune before troubleshooting the Microsoft 365 app itself.
+
+## Troubleshooting Steps
+
+### 1. Confirm the User and Affected Device
+
+Identify the affected user and device.
+
+Check:
+- User account
+- Device name
+- Primary user
+- Enrolled by user
+- Whether the device is managed by Intune
+
+Evidence to collect:
+- Intune device overview screenshot
+- User/device association screenshot
+
+### 2. Check the Device Compliance State
+
+In Intune, open the affected device and review the compliance state.
+
+Path:
+Intune admin center → Devices → All devices → affected device
+
+Check whether the device shows:
+- Compliant
+- Noncompliant
+- Not evaluated
+- In grace period
+
+Evidence to collect:
+- Device compliance state screenshot
+- Device overview screenshot
+
+### 3. Review the Assigned Compliance Policy
+
+Open the compliance policy assigned to the affected user or device.
+
+Check:
+- Policy name
+- Assigned group
+- Failed compliance settings
+- Device status
+- Per-setting status
+
+Evidence to collect:
+- Compliance policy assignment screenshot
+- Compliance policy device status screenshot
+- Per-setting status screenshot
+
+### 4. Identify the Failed Requirement
+
+Determine which compliance requirement caused the device to fail.
+
+Examples:
+- Firewall not enabled
+- OS version too old or too new
+- BitLocker requirement not met
+- Secure Boot requirement not met
+- Antivirus or Defender requirement not met
+
+For this lab scenario:
+INTUNE-WIN-01 failed compliance because its Windows build was newer than the maximum OS version allowed by the temporary compliance policy.
+
+Evidence to collect:
+- Failed compliance setting screenshot
+- Device OS version/build screenshot
+
+### 5. Review the Conditional Access Policy
+
+In Microsoft Entra, open the Conditional Access policy.
+
+Check:
+- Included users or groups
+- Excluded users or emergency admin accounts
+- Target resource, such as Office 365
+- Grant control requiring device compliance
+- Policy state: Report-only or On
+
+Evidence to collect:
+- Conditional Access users/groups screenshot
+- Target resource screenshot
+- Grant control screenshot
+- Policy state screenshot
+
+### 6. Review the Sign-In Logs
+
+Open the user’s recent sign-in event.
+
+Path:
+Microsoft Entra admin center → Identity → Monitoring & health → Sign-in logs
+
+Filter by:
+- User
+- Recent time range
+- Microsoft 365 / Office 365 related application
+
+Check:
+- Conditional Access result
+- Report-only result
+- Policy name
+- Failure reason or would-block result
+
+Evidence to collect:
+- Sign-in log event screenshot
+- Conditional Access report-only or enforced result screenshot
+
+### 7. Remediate the Compliance Issue
+
+Fix the compliance issue based on the failed setting.
+
+Possible fixes:
+- Enable the required security setting.
+- Correct the compliance policy if it was too strict.
+- Remove a temporary test policy.
+- Update the device if it is below the required OS version.
+- Adjust the maximum OS version if the newer build should be allowed.
+
+For this lab scenario:
+Remove or correct the temporary maximum OS version requirement so INTUNE-WIN-01 can return to compliant.
+
+Evidence to collect:
+- Policy correction or removal screenshot
+- Updated compliance policy screenshot
+
+### 8. Sync and Recheck the Device
+
+After remediation, sync the device or wait for check-in.
+
+Check:
+- Device compliance state
+- Compliance policy status
+- Conditional Access sign-in result
+
+Evidence to collect:
+- Device returned to Compliant screenshot
+- Compliance policy success screenshot
+- Conditional Access success or would-allow screenshot
+
+### 9. Validate Microsoft 365 Access
+
+Test Microsoft 365 access again from the affected device.
+
+Validate:
+- Office.com opens
+- Outlook or SharePoint opens
+- Conditional Access logs show success or would allow
+
+Evidence to collect:
+- Successful Microsoft 365 access screenshot
+- Sign-in log success screenshot
+
+## Prevention Note
+
+Before enforcing Conditional Access policies that require compliant devices, test with a pilot group first, use Report-only mode, confirm devices report compliance correctly, and verify sign-in logs before turning the policy On.
