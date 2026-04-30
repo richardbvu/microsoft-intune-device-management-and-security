@@ -31,7 +31,7 @@ Recommended files and folders to review first:
 
 - [04-Ticket-Pack](./04-Ticket-Pack/)
 - [03-Runbook](./03-Runbook/)
-- [06-Resume-and-Interview](./06-Resume-and-Interview/)
+- [05-Resume-and-Interview](./05-Resume-and-Interview/)
 
 ## Skills Demonstrated
 - Microsoft Intune endpoint administration  
